@@ -1,0 +1,11 @@
+
+{
+  "name": "dak-seva-ai",
+  "version": "1.0.0",
+  "description": "AI-powered intelligent postal assistance system",
+  "private": true,
+  "scripts": {},
+  "dependencies": {
+    "openai": "^6.0.0"
+  }
+}

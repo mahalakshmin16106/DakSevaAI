@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DakSeva AI - Postal Assistant</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-icon">✉</div>
+    <div>
+      <h2>DakSeva AI</h2>
+      <small data-i18n="brandSub">Your Postal Assistant</small>
+    </div>
+  </div>
+
+  <button id="newChat" class="new-chat">
+    ＋ <span data-i18n="newChat">New Chat</span>
+  </button>
+
+  <div class="sidebar-section">
+    <p class="side-label" data-i18n="quickServices">QUICK SERVICES</p>
+
+    <button class="service" data-prompt-en="Explain Speed Post services and delivery." data-prompt-kn="ಸ್ಪೀಡ್ ಪೋಸ್ಟ್ ಸೇವೆಗಳು ಮತ್ತು ವಿತರಣೆಯ ಬಗ್ಗೆ ವಿವರಿಸಿ.">
+      <span>⚡</span><span data-i18n="speedPost">Speed Post</span>
+    </button>
+
+    <button class="service" data-prompt-en="How can I track my parcel?" data-prompt-kn="ನನ್ನ ಪಾರ್ಸೆಲ್ ಅನ್ನು ಹೇಗೆ ಟ್ರ್ಯಾಕ್ ಮಾಡಬಹುದು?">
+      <span>📦</span><span data-i18n="trackParcel">Track Parcel</span>
+    </button>
+
+    <button class="service" data-prompt-en="Help me find a PIN code." data-prompt-kn="ಪಿನ್ ಕೋಡ್ ಹುಡುಕಲು ಸಹಾಯ ಮಾಡಿ.">
+      <span>📍</span><span data-i18n="pinHelp">PIN Code Help</span>
+    </button>
+
+    <button class="service" data-prompt-en="How can I find my nearest post office?" data-prompt-kn="ನನ್ನ ಹತ್ತಿರದ ಅಂಚೆ ಕಚೇರಿಯನ್ನು ಹೇಗೆ ಹುಡುಕಬಹುದು?">
+      <span>🏣</span><span data-i18n="postOffice">Post Office</span>
+    </button>
+
+    <button class="service" data-prompt-en="How can I register a complaint with India Post?" data-prompt-kn="ಭಾರತೀಯ ಅಂಚೆ ಇಲಾಖೆಗೆ ದೂರು ಸಲ್ಲಿಸುವುದು ಹೇಗೆ?">
+      <span>📝</span><span data-i18n="complaints">Complaints</span>
+    </button>
+  </div>
+
+  <div class="sidebar-bottom">
+    <div class="secure-note">
+      <div>🔒</div>
+      <strong data-i18n="secureTitle">Secure Assistance</strong>
+      <br>
+      <small data-i18n="secureText">Get postal information and guidance in one place.</small>
+      <br>
+      <a href="https://www.indiapost.gov.in/" target="_blank" data-i18n="officialLink">Official India Post Website ↗</a>
+    </div>
+  </div>
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+  <button id="menuBtn" class="mobile-menu">☰</button>
+
+  <div>
+    <strong data-i18n="assistantTitle">DakSeva Assistant</strong>
+    <span class="online" data-i18n="onlineStatus">● Online assistant</span>
+  </div>
+
+  <select id="language" aria-label="Select language">
+    <option value="English">English</option>
+    <option value="Kannada">ಕನ್ನಡ (Kannada)</option>
+  </select>
+</header>
+
+<section class="chat-area" id="chatArea">
+
+  <div id="welcome" class="welcome">
+    <div class="welcome-icon">✉</div>
+
+    <p class="eyebrow" data-i18n="eyebrow">YOUR DIGITAL POSTAL GUIDE</p>
+
+    <h1>
+      <span data-i18n="welcomeText">Welcome to</span>
+      <span>DakSeva AI</span>
+    </h1>
+
+    <p class="welcome-text" data-i18n="welcomeDescription">
+      Your intelligent assistant for India Post services. Ask questions in English or Kannada.
+    </p>
+
+    <div class="suggestions">
+
+      <button data-prompt-en="Explain Speed Post services, charges and delivery." data-prompt-kn="ಸ್ಪೀಡ್ ಪೋಸ್ಟ್ ಸೇವೆಗಳು, ಶುಲ್ಕಗಳು ಮತ್ತು ವಿತರಣೆಯ ಬಗ್ಗೆ ವಿವರಿಸಿ.">
+        <b>⚡ <span data-i18n="suggestSpeed">Speed Post Services</span></b>
+        <small data-i18n="suggestSpeedDesc">Learn about sending parcels quickly.</small>
+      </button>
+
+      <button data-prompt-en="How do I track my India Post parcel?" data-prompt-kn="ನನ್ನ ಇಂಡಿಯಾ ಪೋಸ್ಟ್ ಪಾರ್ಸೆಲ್ ಅನ್ನು ಹೇಗೆ ಟ್ರ್ಯಾಕ್ ಮಾಡುವುದು?">
+        <b>📦 <span data-i18n="suggestTrack">Track a Parcel</span></b>
+        <small data-i18n="suggestTrackDesc">Get guidance on parcel tracking.</small>
+      </button>
+
+      <button data-prompt-en="How can I find the PIN code of an area?" data-prompt-kn="ಒಂದು ಪ್ರದೇಶದ ಪಿನ್ ಕೋಡ್ ಅನ್ನು ಹೇಗೆ ಹುಡುಕುವುದು?">
+        <b>📍 <span data-i18n="suggestPin">Find PIN Code</span></b>
+        <small data-i18n="suggestPinDesc">Get help with postal PIN codes.</small>
+      </button>
+
+      <button data-prompt-en="How can I submit a complaint to India Post?" data-prompt-kn="ಭಾರತೀಯ ಅಂಚೆ ಇಲಾಖೆಗೆ ದೂರು ಸಲ್ಲಿಸುವುದು ಹೇಗೆ?">
+        <b>📝 <span data-i18n="suggestComplaint">Register a Complaint</span></b>
+        <small data-i18n="suggestComplaintDesc">Learn how to raise postal complaints.</small>
+      </button>
+
+    </div>
+  </div>
+
+  <div id="messages" class="messages"></div>
+
+</section>
+
+<div class="composer-wrap">
+  <div class="composer">
+    <button id="micBtn" class="mic-btn" title="Voice input">🎙</button>
+
+    <textarea id="userInput" rows="1"
+      placeholder="Ask anything about India Post..."
+      aria-label="Type your message"></textarea>
+
+    <button id="sendBtn" class="send-btn" title="Send message">➤</button>
+  </div>
+
+  <p class="disclaimer" data-i18n="disclaimer">
+    DakSeva AI provides guidance. Verify current tracking, rates and official information on the India Post website.
+  </p>
+</div>
+
+</main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
